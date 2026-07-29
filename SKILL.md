@@ -44,11 +44,11 @@ Before anything else, establish a clean separation between the **read-only insta
 
 Ask the user their risk tolerance using the AskUserQuestion tool:
 
-**Question**: "What's your investment risk profile?"
+**Question**: "¿Cuál es tu perfil de riesgo de inversión?"
 **Options**:
-1. **Conservative** — "Capital preservation, stable returns, lower risk (bonds, blue chips, gold)"
-2. **Moderate** — "Balanced growth and safety, diversified across sectors (Recommended)"
-3. **Aggressive** — "Maximum growth potential, comfortable with high volatility (crypto, growth stocks, leveraged positions)"
+1. **Conservador** — "Preservación de capital, rendimientos estables y menor riesgo (bonos, acciones de primera línea, oro)"
+2. **Moderado** — "Crecimiento y seguridad equilibrados, con diversificación entre sectores (Recomendado)"
+3. **Agresivo** — "Máximo potencial de crecimiento, con tolerancia a una alta volatilidad (cripto, acciones de crecimiento, posiciones apalancadas)"
 
 Store the selected profile as `risk_profile` ("conservative", "moderate", or "aggressive"). If the response is not one of these three, re-prompt. This profile is passed to the Strategy Agent and shapes the analytical emphasis.
 
@@ -228,7 +228,7 @@ After writing the English report (primary path only — skip if the fallback HTM
 
 **Always show the educational disclaimer FIRST**, then the URL:
 
-> ⚠️ **Educational analysis — not financial advice.** The signals are AI-generated opinions from public data and may be wrong. Do your own research and consult a licensed advisor before investing. You assume all risk.
+> ⚠️ **Análisis educativo — no es asesoría financiera.** Las señales son opiniones generadas por IA a partir de datos públicos y pueden ser incorrectas. Haz tu propia investigación y consulta a un asesor autorizado antes de invertir. Tú asumes todo el riesgo.
 
 **Primary (Next.js dashboard):**
 1. If `$DASHBOARD_DIR/node_modules/` is missing, run `npm install --prefix "$DASHBOARD_DIR"`.
@@ -236,9 +236,9 @@ After writing the English report (primary path only — skip if the fallback HTM
 3. Otherwise start it in the background: `npx --prefix "$DASHBOARD_DIR" next dev -p 3420` (run from `$DASHBOARD_DIR`).
 4. Wait ~3 seconds, then tell the user:
 
-> **Investment Analysis Report is ready!** → http://localhost:3420
+> **¡El reporte de Análisis de Inversión está listo!** → http://localhost:3420
 >
-> **Profile**: {risk_profile} | **Top signal**: {#1 risk-adjusted pick} | **Illustrative allocation**: {summary}
+> **Perfil**: {risk_profile} | **Señal principal**: {#1 risk-adjusted pick} | **Asignación ilustrativa**: {summary}
 
 **Fallback (legacy):**
 If Node.js/npm is not available, serve `$OUTPUT_HTML_DIR`:
@@ -250,7 +250,7 @@ If Node.js/npm is not available, serve `$OUTPUT_HTML_DIR`:
 
 After showing the URL, mention (do NOT auto-configure):
 
-> **Want recurring reports?** `/loop 24h /analisis-de-inversion` (daily) or `/loop 168h /analisis-de-inversion` (weekly). If `/loop` is unavailable, use `/schedule`. Or just run it manually anytime.
+> **¿Quieres reportes recurrentes?** `/loop 24h /analisis-de-inversion` (diario) o `/loop 168h /analisis-de-inversion` (semanal). Si `/loop` no está disponible, usa `/schedule`. También puedes ejecutarlo manualmente cuando quieras.
 
 ## Error Handling
 

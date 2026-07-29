@@ -11,6 +11,7 @@ interface LanguageContextValue {
   setLang: (lang: Language) => void
   t: (key: string) => string
   showPicker: boolean
+  openPicker: () => void
   dismissPicker: () => void
   showAck: boolean
   acknowledge: () => void
@@ -19,7 +20,7 @@ interface LanguageContextValue {
 const LanguageContext = createContext<LanguageContextValue | null>(null)
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Language>("en")
+  const [lang, setLangState] = useState<Language>("es")
   const [showPicker, setShowPicker] = useState(false)
   // Default acknowledged=true so the gate never flashes during SSR/first paint;
   // the real value is read from localStorage on mount.
@@ -30,11 +31,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     setMounted(true)
     const stored = localStorage.getItem(STORAGE_KEY) as Language | null
     if (stored === "en" || stored === "es") setLangState(stored)
-    else setShowPicker(true)
     setAcknowledged(!!localStorage.getItem(ACK_KEY))
   }, [])
 
-  // Keep <html lang> in sync for screen readers and SEO (client-only; SSR stays "en").
+  // Keep <html lang> in sync for screen readers and SEO (client-only; SSR stays "es").
   useEffect(() => {
     if (mounted) document.documentElement.lang = lang
   }, [lang, mounted])
@@ -43,6 +43,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     setLangState(newLang)
     localStorage.setItem(STORAGE_KEY, newLang)
   }, [])
+
+  const openPicker = useCallback(() => setShowPicker(true), [])
 
   const dismissPicker = useCallback(() => setShowPicker(false), [])
 
@@ -57,11 +59,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   )
 
   const effectiveShowPicker = mounted && showPicker
-  // Show the educational acknowledgment after a language is chosen, before the report.
-  const showAck = mounted && !effectiveShowPicker && !acknowledged
+  const showAck = mounted && !acknowledged
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, t, showPicker: effectiveShowPicker, dismissPicker, showAck, acknowledge }}>
+    <LanguageContext.Provider value={{ lang, setLang, t, showPicker: effectiveShowPicker, openPicker, dismissPicker, showAck, acknowledge }}>
       {children}
     </LanguageContext.Provider>
   )

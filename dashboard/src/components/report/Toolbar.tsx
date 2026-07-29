@@ -11,7 +11,7 @@ interface ToolbarProps {
 }
 
 export function Toolbar({ activeFilter, onFilterChange, onSearchChange }: ToolbarProps) {
-  const { t } = useLanguage()
+  const { t, openPicker } = useLanguage()
   const [search, setSearch] = useState("")
 
   const filters = [
@@ -60,6 +60,13 @@ export function Toolbar({ activeFilter, onFilterChange, onSearchChange }: Toolba
         className="rounded-full border border-[#E6E6E4] bg-white px-4 py-1.5 text-xs font-medium text-[#4D4A44] transition-colors hover:bg-[#F7F7F5]"
       >
         {t("toolbar.print")}
+      </button>
+      <button
+        onClick={openPicker}
+        className="rounded-full border border-[#E6E6E4] bg-white px-4 py-1.5 text-xs font-medium text-[#4D4A44] transition-colors hover:bg-[#F7F7F5]"
+        aria-label="Seleccionar idioma"
+      >
+        EN / ES
       </button>
     </motion.div>
   )

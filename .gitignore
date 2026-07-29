@@ -1,5 +1,6 @@
 output/
 .DS_Store
+AGENTS.md
 dashboard/node_modules/
 dashboard/.next/
 dashboard/.turbo/
